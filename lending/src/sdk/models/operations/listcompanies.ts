@@ -7,4 +7,5 @@ export interface ListCompaniesRequest {
     query?: string;
     orderBy?: string;
     tags?: string;
+    includeLinkUrls?: boolean;
 }

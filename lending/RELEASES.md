@@ -226,3 +226,13 @@ Based on:
 - [typescript v9.0.0] lending
 ### Releases
 - [NPM v9.0.0] https://www.npmjs.com/package/@codat/lending/v/9.0.0 - lending
+
+## 2026-12-11 15:29:46
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Lending.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Generated
+- [typescript v10.0.0] lending
+### Releases
+- [NPM v10.0.0] https://www.npmjs.com/package/@codat/lending/v/10.0.0 - lending

@@ -19,7 +19,6 @@ import {
     BillPayments,
     Bills,
     CashFlow,
-    CategorizedStatement,
     CodatLendingBankingAccounts,
     CodatLendingCustomers,
     CodatLendingDirectCosts,
@@ -158,12 +157,6 @@ export class Banking {
     get accounts(): CodatLendingBankingAccounts {
         if (!this._accounts) { this._accounts = new CodatLendingBankingAccounts(this._config); }
         return this._accounts;
-    }
-
-    private _categorizedStatement?: CategorizedStatement;
-    get categorizedStatement(): CategorizedStatement {
-        if (!this._categorizedStatement) { this._categorizedStatement = new CategorizedStatement(this._config); }
-        return this._categorizedStatement;
     }
 
     private _transactionCategories?: TransactionCategories;
