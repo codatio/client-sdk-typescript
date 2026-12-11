@@ -13,7 +13,6 @@
  */
 
 import type { StartUploadSessionRequestDataType } from '../_internal_enums';
-import type { Accounts } from './accounts';
 import { mapValues } from '../../../runtime';
 /**
  * 

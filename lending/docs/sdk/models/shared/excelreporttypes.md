@@ -13,5 +13,5 @@ let value: ExcelReportTypes = "audit";
 ## Values
 
 ```typescript
-"audit" | "enhancedFinancials" | "enhancedInvoices" | "enhancedCashFlow"
+"audit" | "enhancedFinancials" | "enhancedInvoices"
 ```

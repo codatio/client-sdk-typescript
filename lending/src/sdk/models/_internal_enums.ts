@@ -4966,23 +4966,6 @@ export const CompaniesDataConnectionStatus = {
   Unlinked: "Unlinked",
 } as const;
 export type CompaniesDataConnectionStatus = (typeof CompaniesDataConnectionStatus)[keyof typeof CompaniesDataConnectionStatus];
-export const CompaniesDataConnectionsDataConnectionSourceType = {
-  Accounting: "Accounting",
-  BankFeed: "BankFeed",
-  Banking: "Banking",
-  Commerce: "Commerce",
-  Expense: "Expense",
-  Other: "Other",
-  Unknown: "Unknown",
-} as const;
-export type CompaniesDataConnectionsDataConnectionSourceType = (typeof CompaniesDataConnectionsDataConnectionSourceType)[keyof typeof CompaniesDataConnectionsDataConnectionSourceType];
-export const CompaniesDataConnectionsDataConnectionStatus = {
-  Deauthorized: "Deauthorized",
-  Linked: "Linked",
-  PendingAuth: "PendingAuth",
-  Unlinked: "Unlinked",
-} as const;
-export type CompaniesDataConnectionsDataConnectionStatus = (typeof CompaniesDataConnectionsDataConnectionStatus)[keyof typeof CompaniesDataConnectionsDataConnectionStatus];
 export const CompaniesErrorStatus = {
   Active: "Active",
   Resolved: "Resolved",
@@ -5049,6 +5032,104 @@ export const CompanyErrorStatus = {
   Resolved: "Resolved",
 } as const;
 export type CompanyErrorStatus = (typeof CompanyErrorStatus)[keyof typeof CompanyErrorStatus];
+export const CompanyListItemConnectionDataConnectionSourceType = {
+  Accounting: "Accounting",
+  BankFeed: "BankFeed",
+  Banking: "Banking",
+  Commerce: "Commerce",
+  Expense: "Expense",
+  Other: "Other",
+  Unknown: "Unknown",
+} as const;
+export type CompanyListItemConnectionDataConnectionSourceType = (typeof CompanyListItemConnectionDataConnectionSourceType)[keyof typeof CompanyListItemConnectionDataConnectionSourceType];
+export const CompanyListItemConnectionDataConnectionStatus = {
+  Deauthorized: "Deauthorized",
+  Linked: "Linked",
+  PendingAuth: "PendingAuth",
+  Unlinked: "Unlinked",
+} as const;
+export type CompanyListItemConnectionDataConnectionStatus = (typeof CompanyListItemConnectionDataConnectionStatus)[keyof typeof CompanyListItemConnectionDataConnectionStatus];
+export const CompanyListItemConnectionErrorStatus = {
+  Active: "Active",
+  Resolved: "Resolved",
+} as const;
+export type CompanyListItemConnectionErrorStatus = (typeof CompanyListItemConnectionErrorStatus)[keyof typeof CompanyListItemConnectionErrorStatus];
+export const CompanyListItemConnectionSourceType = {
+  Accounting: "Accounting",
+  BankFeed: "BankFeed",
+  Banking: "Banking",
+  Commerce: "Commerce",
+  Expense: "Expense",
+  Other: "Other",
+  Unknown: "Unknown",
+} as const;
+export type CompanyListItemConnectionSourceType = (typeof CompanyListItemConnectionSourceType)[keyof typeof CompanyListItemConnectionSourceType];
+export const CompanyListItemConnectionSourceTypeDataConnectionSourceType = {
+  Accounting: "Accounting",
+  BankFeed: "BankFeed",
+  Banking: "Banking",
+  Commerce: "Commerce",
+  Expense: "Expense",
+  Other: "Other",
+  Unknown: "Unknown",
+} as const;
+export type CompanyListItemConnectionSourceTypeDataConnectionSourceType = (typeof CompanyListItemConnectionSourceTypeDataConnectionSourceType)[keyof typeof CompanyListItemConnectionSourceTypeDataConnectionSourceType];
+export const CompanyListItemConnectionStatusDataConnectionStatus = {
+  Deauthorized: "Deauthorized",
+  Linked: "Linked",
+  PendingAuth: "PendingAuth",
+  Unlinked: "Unlinked",
+} as const;
+export type CompanyListItemConnectionStatusDataConnectionStatus = (typeof CompanyListItemConnectionStatusDataConnectionStatus)[keyof typeof CompanyListItemConnectionStatusDataConnectionStatus];
+export const CompanyListItemConnectionStatusErrorStatus = {
+  Active: "Active",
+  Resolved: "Resolved",
+} as const;
+export type CompanyListItemConnectionStatusErrorStatus = (typeof CompanyListItemConnectionStatusErrorStatus)[keyof typeof CompanyListItemConnectionStatusErrorStatus];
+export const CompanyListItemDataConnectionSourceType = {
+  Accounting: "Accounting",
+  BankFeed: "BankFeed",
+  Banking: "Banking",
+  Commerce: "Commerce",
+  Expense: "Expense",
+  Other: "Other",
+  Unknown: "Unknown",
+} as const;
+export type CompanyListItemDataConnectionSourceType = (typeof CompanyListItemDataConnectionSourceType)[keyof typeof CompanyListItemDataConnectionSourceType];
+export const CompanyListItemDataConnectionStatus = {
+  Deauthorized: "Deauthorized",
+  Linked: "Linked",
+  PendingAuth: "PendingAuth",
+  Unlinked: "Unlinked",
+} as const;
+export type CompanyListItemDataConnectionStatus = (typeof CompanyListItemDataConnectionStatus)[keyof typeof CompanyListItemDataConnectionStatus];
+export const CompanyListItemErrorStatus = {
+  Active: "Active",
+  Resolved: "Resolved",
+} as const;
+export type CompanyListItemErrorStatus = (typeof CompanyListItemErrorStatus)[keyof typeof CompanyListItemErrorStatus];
+export const CompanyListItemSourceTypeDataConnectionSourceType = {
+  Accounting: "Accounting",
+  BankFeed: "BankFeed",
+  Banking: "Banking",
+  Commerce: "Commerce",
+  Expense: "Expense",
+  Other: "Other",
+  Unknown: "Unknown",
+} as const;
+export type CompanyListItemSourceTypeDataConnectionSourceType = (typeof CompanyListItemSourceTypeDataConnectionSourceType)[keyof typeof CompanyListItemSourceTypeDataConnectionSourceType];
+export const CompanyListItemStatusDataConnectionStatus = {
+  Deauthorized: "Deauthorized",
+  Linked: "Linked",
+  PendingAuth: "PendingAuth",
+  Unlinked: "Unlinked",
+} as const;
+export type CompanyListItemStatusDataConnectionStatus = (typeof CompanyListItemStatusDataConnectionStatus)[keyof typeof CompanyListItemStatusDataConnectionStatus];
+export const CompanyListItemStatusErrorStatus = {
+  Active: "Active",
+  Resolved: "Resolved",
+} as const;
+export type CompanyListItemStatusErrorStatus = (typeof CompanyListItemStatusErrorStatus)[keyof typeof CompanyListItemStatusErrorStatus];
 export const CompanySourceTypeDataConnectionSourceType = {
   Accounting: "Accounting",
   BankFeed: "BankFeed",
@@ -6432,21 +6513,18 @@ export const ErrorStatus = {
 export type ErrorStatus = (typeof ErrorStatus)[keyof typeof ErrorStatus];
 export const ExcelReportTypesExcelReportTypes = {
   Audit: "audit",
-  EnhancedCashFlow: "enhancedCashFlow",
   EnhancedFinancials: "enhancedFinancials",
   EnhancedInvoices: "enhancedInvoices",
 } as const;
 export type ExcelReportTypesExcelReportTypes = (typeof ExcelReportTypesExcelReportTypes)[keyof typeof ExcelReportTypesExcelReportTypes];
 export const ExcelStatusExcelReportTypes = {
   Audit: "audit",
-  EnhancedCashFlow: "enhancedCashFlow",
   EnhancedFinancials: "enhancedFinancials",
   EnhancedInvoices: "enhancedInvoices",
 } as const;
 export type ExcelStatusExcelReportTypes = (typeof ExcelStatusExcelReportTypes)[keyof typeof ExcelStatusExcelReportTypes];
 export const ExcelStatusReportTypeExcelReportTypes = {
   Audit: "audit",
-  EnhancedCashFlow: "enhancedCashFlow",
   EnhancedFinancials: "enhancedFinancials",
   EnhancedInvoices: "enhancedInvoices",
 } as const;
@@ -9445,7 +9523,6 @@ export const ReportType = {
 export type ReportType = (typeof ReportType)[keyof typeof ReportType];
 export const ReportTypeExcelReportTypes = {
   Audit: "audit",
-  EnhancedCashFlow: "enhancedCashFlow",
   EnhancedFinancials: "enhancedFinancials",
   EnhancedInvoices: "enhancedInvoices",
 } as const;
