@@ -1,11 +1,11 @@
 # RFCDate
 
-`types.RFCDate` is a wrapper around Date that allows for JSON marshaling a date string formatted as "2006-01-02".
+`types.RFCDate` wraps a date and serialises it to JSON as a `YYYY-MM-DD` string. The constructor takes a `Date` or a `YYYY-MM-DD` string.
 
 ## Usage
 
 ```typescript
-const d1 = new RFCDate(Date.now());
+const d1 = new RFCDate(new Date());
 
 const d2 = new RFCDate("2019-01-01");
 ```

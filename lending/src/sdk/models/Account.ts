@@ -14,6 +14,13 @@
 
 import { mapValues } from '../../runtime';
 import { Decimal, toDecimal, fromDecimal } from '../../runtime';
+import type { ReportSourceReference } from './shared/reportsourcereference';
+import {
+    ReportSourceReferenceFromJSON,
+    ReportSourceReferenceFromJSONTyped,
+    ReportSourceReferenceToJSON,
+    ReportSourceReferenceToJSONTyped,
+} from './shared/reportsourcereference';
 import type { AccountIdentifiers } from './shared/accountidentifiers';
 import {
     AccountIdentifiersFromJSON,
@@ -21,13 +28,6 @@ import {
     AccountIdentifiersToJSON,
     AccountIdentifiersToJSONTyped,
 } from './shared/accountidentifiers';
-import type { SourceRef } from './shared/sourceref';
-import {
-    SourceRefFromJSON,
-    SourceRefFromJSONTyped,
-    SourceRefToJSON,
-    SourceRefToJSONTyped,
-} from './shared/sourceref';
 
 /**
  * 
@@ -43,10 +43,10 @@ export interface Account {
     id?: string;
     /**
      * 
-     * @type {SourceRef}
+     * @type {ReportSourceReference}
      * @memberof Account
      */
-    sourceRef?: SourceRef;
+    sourceRef?: ReportSourceReference;
     /**
      * Name of the banking data source, e.g. "Plaid".
      * @type {string}
@@ -115,7 +115,7 @@ export function AccountFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
     return {
         
         ...(json['id'] !== undefined ? { 'id': json['id'] == null ? undefined : json['id'] } : {}),
-        ...(json['sourceRef'] !== undefined ? { 'sourceRef': json['sourceRef'] == null ? undefined : SourceRefFromJSON(json['sourceRef']) } : {}),
+        ...(json['sourceRef'] !== undefined ? { 'sourceRef': json['sourceRef'] == null ? undefined : ReportSourceReferenceFromJSON(json['sourceRef']) } : {}),
         ...(json['platformName'] !== undefined ? { 'platformName': json['platformName'] == null ? undefined : json['platformName'] } : {}),
         ...(json['accountProvider'] !== undefined ? { 'accountProvider': json['accountProvider'] == null ? undefined : json['accountProvider'] } : {}),
         ...(json['accountName'] !== undefined ? { 'accountName': json['accountName'] == null ? undefined : json['accountName'] } : {}),
@@ -138,7 +138,7 @@ export function AccountToJSONTyped(value?: Account | null, ignoreDiscriminator: 
     return {
         
         'id': value['id'],
-        'sourceRef': SourceRefToJSON(value['sourceRef']),
+        'sourceRef': ReportSourceReferenceToJSON(value['sourceRef']),
         'platformName': value['platformName'],
         'accountProvider': value['accountProvider'],
         'accountName': value['accountName'],
@@ -159,10 +159,10 @@ export interface CategorizedBankStatementAccountsAccount {
     id?: string;
     /**
      * 
-     * @type {SourceRef}
+     * @type {ReportSourceReference}
      * @memberof Account
      */
-    sourceRef?: SourceRef;
+    sourceRef?: ReportSourceReference;
     /**
      * Name of the banking data source, e.g. "Plaid".
      * @type {string}
@@ -222,10 +222,10 @@ export interface CategorizedBankStatementAccountsListResponseAccount {
     id?: string;
     /**
      * 
-     * @type {SourceRef}
+     * @type {ReportSourceReference}
      * @memberof Account
      */
-    sourceRef?: SourceRef;
+    sourceRef?: ReportSourceReference;
     /**
      * Name of the banking data source, e.g. "Plaid".
      * @type {string}
@@ -285,10 +285,10 @@ export interface ListCategorizedBankStatementAccountsResponseAccount {
     id?: string;
     /**
      * 
-     * @type {SourceRef}
+     * @type {ReportSourceReference}
      * @memberof Account
      */
-    sourceRef?: SourceRef;
+    sourceRef?: ReportSourceReference;
     /**
      * Name of the banking data source, e.g. "Plaid".
      * @type {string}

@@ -196,10 +196,6 @@ run();
 * [list](docs/sdks/codatlendingbankingaccounts/README.md#list) - List accounts
 * [get](docs/sdks/codatlendingbankingaccounts/README.md#get) - Get account
 
-### [Banking.CategorizedStatement](docs/sdks/categorizedstatement/README.md)
-
-* [get](docs/sdks/categorizedstatement/README.md#get) - Get categorized bank statement
-
 ### [Banking.TransactionCategories](docs/sdks/transactioncategories/README.md)
 
 * [list](docs/sdks/transactioncategories/README.md#list) - List transaction categories
@@ -511,7 +507,6 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`bankingAccountBalancesList`](docs/sdks/accountbalances/README.md#list) - List account balances
 - [`bankingAccountsGet`](docs/sdks/codatlendingbankingaccounts/README.md#get) - Get account
 - [`bankingAccountsList`](docs/sdks/codatlendingbankingaccounts/README.md#list) - List accounts
-- [`bankingCategorizedStatementGet`](docs/sdks/categorizedstatement/README.md#get) - Get categorized bank statement
 - [`bankingTransactionCategoriesGet`](docs/sdks/transactioncategories/README.md#get) - Get transaction category
 - [`bankingTransactionCategoriesList`](docs/sdks/transactioncategories/README.md#list) - List transaction categories
 - [`bankingTransactionsGet`](docs/sdks/codatlendingtransactions/README.md#get) - Get bank transaction
