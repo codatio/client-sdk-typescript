@@ -146,3 +146,19 @@ Based on:
 - [typescript v11.0.0] sync-for-payables
 ### Releases
 - [NPM v11.0.0] https://www.npmjs.com/package/@codat/sync-for-payables/v/11.0.0 - sync-for-payables
+
+## 2026-12-11 15:29:58
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Sync-Payables.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Breaking changes
+- `companies.list` now returns `CompanyListItem` items instead of `Company`. On list items, `redirect` and each data connection's `linkUrl` are optional.
+- Removed the old list-item types `CompaniesCompany`, `CompaniesCompanyDetails`, `CompaniesListResponseCompany`, `CompaniesListResponseCompanyDetails`, `ListCompaniesResponseCompany`, `ListCompaniesResponseCompanyDetails` and the `CompaniesDataConnectionsDataConnection*` enums. Use `CompanyListItem` and `CompanyListItemConnection` instead.
+### New
+- `includeLinkUrls` option on `companies.list`. From 2 April 2027, List companies only returns `redirect` and `linkUrl` when it is `true`, so set it now if you use them. Earlier versions of this SDK type those fields as always present, but from that date they come back `undefined`.
+- `redirectExpiryUtc` on companies and `linkUrlExpiryUtc` on data connections: optional UTC date-times for when the Link URL stops working. Absent when the URL does not expire.
+### Generated
+- [typescript v12.0.0] sync-for-payables
+### Releases
+- [NPM v12.0.0] https://www.npmjs.com/package/@codat/sync-for-payables/v/12.0.0 - sync-for-payables
