@@ -88,6 +88,12 @@ export interface Connection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -166,6 +172,7 @@ export function ConnectionFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'sourceType': json['sourceType'],
         'platformName': json['platformName'],
         'linkUrl': json['linkUrl'],
+        ...(json['linkUrlExpiryUtc'] !== undefined ? { 'linkUrlExpiryUtc': json['linkUrlExpiryUtc'] == null ? undefined : (new Date(json['linkUrlExpiryUtc'])) } : {}),
         'status': DataConnectionStatusFromJSON(json['status']),
         ...(json['lastSync'] !== undefined ? { 'lastSync': json['lastSync'] } : {}),
         'created': json['created'],
@@ -193,6 +200,7 @@ export function ConnectionToJSONTyped(value?: Connection | null, ignoreDiscrimin
         'sourceType': value['sourceType'],
         'platformName': value['platformName'],
         'linkUrl': value['linkUrl'],
+        'linkUrlExpiryUtc': value['linkUrlExpiryUtc'] == null ? undefined : ((value['linkUrlExpiryUtc']).toISOString()),
         'status': DataConnectionStatusToJSON(value['status']),
         'lastSync': value['lastSync'],
         'created': value['created'],
@@ -246,6 +254,12 @@ export interface CompanyConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -323,6 +337,12 @@ export interface CompanyCreateResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -398,6 +418,12 @@ export interface CompanyGetResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -475,6 +501,12 @@ export interface CompanyReplaceResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -550,6 +582,12 @@ export interface CompanyUpdateResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -627,6 +665,12 @@ export interface ConnectionCreateResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -702,6 +746,12 @@ export interface ConnectionGetResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -779,6 +829,12 @@ export interface ConnectionUnlinkResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -854,6 +910,12 @@ export interface ConnectionsConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -931,6 +993,12 @@ export interface ConnectionsListResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -1006,6 +1074,12 @@ export interface CreateCompanyResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -1083,6 +1157,12 @@ export interface CreateConnectionResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -1158,6 +1238,12 @@ export interface CreatePartnerExpenseConnectionResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -1235,6 +1321,12 @@ export interface GetCompanyResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -1310,6 +1402,12 @@ export interface GetConnectionResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -1387,6 +1485,12 @@ export interface ListConnectionsResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -1462,6 +1566,12 @@ export interface PartnerExpenseConnectionCreateResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
@@ -1539,6 +1649,12 @@ export interface ReplaceCompanyResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -1615,6 +1731,12 @@ export interface UnlinkConnectionResponseConnection {
      */
     linkUrl: string;
     /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
+    /**
      * 
      * @type {DataConnectionStatus}
      * @memberof Connection
@@ -1690,6 +1812,12 @@ export interface UpdateCompanyResponseConnection {
      * @memberof Connection
      */
     linkUrl: string;
+    /**
+     * The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Connection
+     */
+    linkUrlExpiryUtc?: Date;
     /**
      * 
      * @type {DataConnectionStatus}
