@@ -20,6 +20,8 @@ export * from './shared/company';
 export * from './shared/companyaccesstoken';
 export * from './CompanyDetails';
 export * from './shared/companyinformation';
+export * from './CompanyListItem';
+export * from './CompanyListItemConnection';
 export * from './shared/companyreference';
 export * from './shared/companyreferencelinks';
 export * from './shared/companyrequestbody';

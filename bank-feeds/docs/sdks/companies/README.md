@@ -267,6 +267,14 @@ For example, you can use the querying to filter companies tagged with a specific
 - Region: `region != uk`
 - Owning team and region: `region = uk && owningTeam = invoice-finance`
 
+## Link URLs
+
+Each company's `redirect` and each data connection's `linkUrl` are [Link URLs](https://docs.codat.io/auth-flow/authorize-hosted-link) your customers use to authorize access to their data.
+
+> **Change on 2 April 2027**
+>
+> From 2 April 2027, *List companies* only returns `redirect` and `linkUrl` when `includeLinkUrls` is `true`. If you use them, set `includeLinkUrls=true` now so nothing changes for you on that date. To get the Link URL for one company, use [Get company](https://docs.codat.io/bank-feeds-api#/operations/get-company).
+
 ### Example Usage: List of Companies
 
 <!-- UsageSnippet language="typescript" operationID="list-companies" method="get" path="/companies" example="List of Companies" -->
@@ -323,6 +331,59 @@ run();
 ### Example Usage: One company
 
 <!-- UsageSnippet language="typescript" operationID="list-companies" method="get" path="/companies" example="One company" -->
+```typescript
+import { CodatBankFeeds } from "@codat/bank-feeds";
+
+const codatBankFeeds = new CodatBankFeeds({
+  authHeader: "Basic BASE_64_ENCODED(API_KEY)",
+});
+
+async function run() {
+  const result = await codatBankFeeds.companies.list({
+    query: "id=e3334455-1aed-4e71-ab43-6bccf12092ee",
+    orderBy: "-modifiedDate",
+    tags: "region=uk && team=invoice-finance",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { CodatBankFeedsCore } from "@codat/bank-feeds/core.js";
+import { companiesList } from "@codat/bank-feeds/funcs/companiesList.js";
+
+// Use `CodatBankFeedsCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const codatBankFeeds = new CodatBankFeedsCore({
+  authHeader: "Basic BASE_64_ENCODED(API_KEY)",
+});
+
+async function run() {
+  const res = await companiesList(codatBankFeeds, {
+    query: "id=e3334455-1aed-4e71-ab43-6bccf12092ee",
+    orderBy: "-modifiedDate",
+    tags: "region=uk && team=invoice-finance",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("companiesList failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: Without Link URLs
+
+<!-- UsageSnippet language="typescript" operationID="list-companies" method="get" path="/companies" example="Without Link URLs" -->
 ```typescript
 import { CodatBankFeeds } from "@codat/bank-feeds";
 

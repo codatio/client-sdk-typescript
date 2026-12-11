@@ -824,3 +824,13 @@ Based on:
 - [typescript v10.0.0] bank-feeds
 ### Releases
 - [NPM v10.0.0] https://www.npmjs.com/package/@codat/bank-feeds/v/10.0.0 - bank-feeds
+
+## 2026-12-11 14:31:05
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Bank-Feeds.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Generated
+- [typescript v10.0.1] bank-feeds
+### Releases
+- [NPM v10.0.1] https://www.npmjs.com/package/@codat/bank-feeds/v/10.0.1 - bank-feeds
