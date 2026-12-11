@@ -146,3 +146,13 @@ Based on:
 - [typescript v11.0.0] sync-for-payables
 ### Releases
 - [NPM v11.0.0] https://www.npmjs.com/package/@codat/sync-for-payables/v/11.0.0 - sync-for-payables
+
+## 2026-12-11 10:13:53
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Sync-Payables.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Generated
+- [typescript v12.0.0] sync-for-payables
+### Releases
+- [NPM v12.0.0] https://www.npmjs.com/package/@codat/sync-for-payables/v/12.0.0 - sync-for-payables
