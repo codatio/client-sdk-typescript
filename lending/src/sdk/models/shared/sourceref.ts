@@ -64,24 +64,6 @@ export function SourceRefToJSONTyped(value?: SourceRef | null, ignoreDiscriminat
 }
 
 
-export interface CashFlowTransactionSourceRef {
-    /**
-     * The data source type.
-     * @type {string}
-     * @memberof SourceRef
-     */
-    sourceType?: string;
-}
-
-export interface CategorizedBankStatementAccountsSourceRef {
-    /**
-     * The data source type.
-     * @type {string}
-     * @memberof SourceRef
-     */
-    sourceType?: string;
-}
-
 export interface CategorizedBankStatementTransactionsSourceRef {
     /**
      * The data source type.
