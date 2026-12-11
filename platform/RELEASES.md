@@ -262,3 +262,13 @@ Based on:
 - [typescript v8.0.0] platform
 ### Releases
 - [NPM v8.0.0] https://www.npmjs.com/package/@codat/platform/v/8.0.0 - platform
+
+## 2026-12-11 15:30:20
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Platform.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Generated
+- [typescript v9.0.0] platform
+### Releases
+- [NPM v9.0.0] https://www.npmjs.com/package/@codat/platform/v/9.0.0 - platform
