@@ -13,7 +13,6 @@ export * from './BillCreditNotes';
 export * from './BillPayments';
 export * from './Bills';
 export * from './CashFlow';
-export * from './CategorizedStatement';
 export * from './Companies';
 export * from './CompanyInfo';
 export * from './Connections';
