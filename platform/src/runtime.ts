@@ -539,3 +539,10 @@ export class TextApiResponse {
         return await this.raw.text();
     };
 }
+
+
+export function toDate(value: any): any {
+    if (value == null) { return value; }
+    if (Array.isArray(value)) { return value.map(toDate); }
+    return value instanceof Date ? value : new Date(value);
+}
