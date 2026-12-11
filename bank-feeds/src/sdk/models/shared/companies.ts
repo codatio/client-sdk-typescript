@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Company } from './company';
-import {
-    CompanyFromJSON,
-    CompanyFromJSONTyped,
-    CompanyToJSON,
-    CompanyToJSONTyped,
-} from './company';
 import type { Links } from './links';
 import {
     LinksFromJSON,
@@ -27,6 +20,13 @@ import {
     LinksToJSON,
     LinksToJSONTyped,
 } from './links';
+import type { CompanyListItem } from '../CompanyListItem';
+import {
+    CompanyListItemFromJSON,
+    CompanyListItemFromJSONTyped,
+    CompanyListItemToJSON,
+    CompanyListItemToJSONTyped,
+} from '../CompanyListItem';
 
 /**
  * 
@@ -36,10 +36,10 @@ import {
 export interface Companies {
     /**
      * 
-     * @type {Array<Company>}
+     * @type {Array<CompanyListItem>}
      * @memberof Companies
      */
-    results?: Array<Company>;
+    results?: Array<CompanyListItem>;
     /**
      * Current page number.
      * @type {number}
@@ -87,7 +87,7 @@ export function CompaniesFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        ...(json['results'] !== undefined ? { 'results': json['results'] == null ? undefined : ((json['results'] as Array<any>).map(CompanyFromJSON)) } : {}),
+        ...(json['results'] !== undefined ? { 'results': json['results'] == null ? undefined : ((json['results'] as Array<any>).map(CompanyListItemFromJSON)) } : {}),
         'pageNumber': json['pageNumber'],
         'pageSize': json['pageSize'],
         'totalResults': json['totalResults'],
@@ -106,7 +106,7 @@ export function CompaniesToJSONTyped(value?: Companies | null, ignoreDiscriminat
 
     return {
         
-        'results': value['results'] == null ? undefined : ((value['results'] as Array<any>).map(CompanyToJSON)),
+        'results': value['results'] == null ? undefined : ((value['results'] as Array<any>).map(CompanyListItemToJSON)),
         'pageNumber': value['pageNumber'],
         'pageSize': value['pageSize'],
         'totalResults': value['totalResults'],
@@ -118,10 +118,10 @@ export function CompaniesToJSONTyped(value?: Companies | null, ignoreDiscriminat
 export interface CompaniesListResponseCompanies {
     /**
      * 
-     * @type {Array<Company>}
+     * @type {Array<CompanyListItem>}
      * @memberof Companies
      */
-    results?: Array<Company>;
+    results?: Array<CompanyListItem>;
     /**
      * Current page number.
      * @type {number}
@@ -151,10 +151,10 @@ export interface CompaniesListResponseCompanies {
 export interface ListCompaniesResponseCompanies {
     /**
      * 
-     * @type {Array<Company>}
+     * @type {Array<CompanyListItem>}
      * @memberof Companies
      */
-    results?: Array<Company>;
+    results?: Array<CompanyListItem>;
     /**
      * Current page number.
      * @type {number}
