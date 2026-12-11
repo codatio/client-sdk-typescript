@@ -232,6 +232,12 @@ Based on:
 Based on:
 - OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Lending.yaml
 - codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Breaking changes
+- `companies.list` now returns `CompanyListItem` items instead of `Company`. On list items, `redirect` and each data connection's `linkUrl` are optional.
+- Removed the old list-item types `CompaniesCompany`, `CompaniesCompanyDetails`, `CompaniesListResponseCompany`, `CompaniesListResponseCompanyDetails`, `ListCompaniesResponseCompany`, `ListCompaniesResponseCompanyDetails` and the `CompaniesDataConnectionsDataConnection*` enums. Use `CompanyListItem` and `CompanyListItemConnection` instead.
+- Removed `banking.categorizedStatement.get` with its request and response types (`GetCategorizedBankStatementRequest`, `EnhancedCashFlowTransactions` and related), and `ExcelReportTypes.EnhancedCashFlow`. The enhanced cash flow endpoint behind them was retired in October 2026.
+### New
+- `includeLinkUrls` option on `companies.list`. From 2 April 2027, List companies only returns `redirect` and `linkUrl` when it is `true`, so set it now if you use them. Earlier versions of this SDK type those fields as always present, but from that date they come back `undefined`.
 ### Generated
 - [typescript v10.0.0] lending
 ### Releases
