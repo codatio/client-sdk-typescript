@@ -142,9 +142,9 @@ export const ServerList = ["https://api.codat.io"] as const;
 export const SDK_METADATA = {
     language: "typescript",
     genVersion: "1.0.0",
-    sdkVersion: "10.0.0",
+    sdkVersion: "11.0.0",
     openapiDocVersion: "3.0.0",
-    userAgent: "codat-sdk/typescript 10.0.0 1.0.0 3.0.0 @codat/bank-feeds",
+    userAgent: "codat-sdk/typescript 11.0.0 1.0.0 3.0.0 @codat/bank-feeds",
 } as const;
 
 export function resolveServerURL(options: SDKOptions = {}): string {
