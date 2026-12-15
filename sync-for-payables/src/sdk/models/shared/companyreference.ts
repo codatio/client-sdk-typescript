@@ -236,6 +236,39 @@ export interface CompanyGetResponseCompanyReference {
     tags?: { [key: string]: string; };
 }
 
+export interface CompanyListItemCompanyReference {
+    /**
+     * Unique identifier for your SMB in Codat.
+     * @type {string}
+     * @memberof CompanyReference
+     */
+    id?: string;
+    /**
+     * Name of the bank account in the accounting software.
+     * @type {string}
+     * @memberof CompanyReference
+     */
+    name?: string;
+    /**
+     * Additional information about the company. This can be used to store foreign IDs, references, etc.
+     * @type {string}
+     * @memberof CompanyReference
+     */
+    description?: string;
+    /**
+     * 
+     * @type {CompanyReferenceLinks}
+     * @memberof CompanyReference
+     */
+    links?: CompanyReferenceLinks;
+    /**
+     * A collection of user-defined key-value pairs that store custom metadata against the company.
+     * @type {{ [key: string]: string; }}
+     * @memberof CompanyReference
+     */
+    tags?: { [key: string]: string; };
+}
+
 export interface CompanyReplaceResponseCompanyReference {
     /**
      * Unique identifier for your SMB in Codat.
