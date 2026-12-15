@@ -13,6 +13,8 @@ export * from './shared/companies';
 export * from './shared/company';
 export * from './shared/companyaccesstoken';
 export * from './shared/companydetails';
+export * from './CompanyListItem';
+export * from './CompanyListItemConnection';
 export * from './CompanyProductWebhook';
 export * from './CompanyProductWebhookPayload';
 export * from './shared/companyreference';

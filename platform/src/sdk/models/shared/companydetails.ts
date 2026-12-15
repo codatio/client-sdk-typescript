@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+import { toDate } from '../../../runtime';
 import type { CompanyReference } from './companyreference';
 import {
     CompanyReferenceFromJSON,
@@ -51,6 +52,12 @@ export interface CompanyDetails {
      * @memberof CompanyDetails
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
@@ -161,6 +168,7 @@ export function CompanyDetailsFromJSONTyped(json: any, ignoreDiscriminator: bool
         'name': json['name'],
         ...(json['description'] !== undefined ? { 'description': json['description'] == null ? undefined : json['description'] } : {}),
         'redirect': json['redirect'],
+        ...(json['redirectExpiryUtc'] !== undefined ? { 'redirectExpiryUtc': json['redirectExpiryUtc'] == null ? undefined : toDate(json['redirectExpiryUtc']) } : {}),
         ...(json['lastSync'] !== undefined ? { 'lastSync': json['lastSync'] == null ? undefined : json['lastSync'] } : {}),
         ...(json['created'] !== undefined ? { 'created': json['created'] == null ? undefined : json['created'] } : {}),
         ...(json['createdByUserName'] !== undefined ? { 'createdByUserName': json['createdByUserName'] } : {}),
@@ -187,6 +195,7 @@ export function CompanyDetailsToJSONTyped(value?: CompanyDetails | null, ignoreD
         'name': value['name'],
         'description': value['description'],
         'redirect': value['redirect'],
+        'redirectExpiryUtc': value['redirectExpiryUtc'],
         'lastSync': value['lastSync'],
         'created': value['created'],
         'createdByUserName': value['createdByUserName'],
@@ -198,228 +207,6 @@ export function CompanyDetailsToJSONTyped(value?: CompanyDetails | null, ignoreD
     };
 }
 
-
-export interface CompaniesCompanyDetails {
-    /**
-     * Unique identifier for your SMB in Codat.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    id: string;
-    /**
-     * The name of the company
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    name: string;
-    /**
-     * A description of the property.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    description?: string;
-    /**
-     * The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    redirect: string;
-    /**
-     * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
-     * 
-     * ```
-     * 2020-10-08T22:40:50Z
-     * 2021-01-01T00:00:00
-     * ```
-     * 
-     * 
-     * 
-     * When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:
-     * 
-     * - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z`
-     * - Unqualified local time: `2021-11-15T01:00:00`
-     * - UTC time offsets: `2021-11-15T01:00:00-05:00`
-     * 
-     * > Time zones
-     * > 
-     * > Not all dates from Codat will contain information about time zones.  
-     * > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    lastSync?: string;
-    /**
-     * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
-     * 
-     * ```
-     * 2020-10-08T22:40:50Z
-     * 2021-01-01T00:00:00
-     * ```
-     * 
-     * 
-     * 
-     * When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:
-     * 
-     * - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z`
-     * - Unqualified local time: `2021-11-15T01:00:00`
-     * - UTC time offsets: `2021-11-15T01:00:00-05:00`
-     * 
-     * > Time zones
-     * > 
-     * > Not all dates from Codat will contain information about time zones.  
-     * > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    created?: string;
-    /**
-     * Name of user that created the company in Codat.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    createdByUserName?: string | null;
-    /**
-     * An array of products that are currently enabled for the company.
-     * @type {Array<string>}
-     * @memberof CompanyDetails
-     */
-    products?: Array<string>;
-    /**
-     * A collection of user-defined key-value pairs that store custom metadata against the company.
-     * @type {{ [key: string]: string; }}
-     * @memberof CompanyDetails
-     */
-    tags?: { [key: string]: string; };
-    /**
-     * The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.
-     * @type {Array<string>}
-     * @memberof CompanyDetails
-     */
-    ownerUserIds?: Array<string>;
-    /**
-     * The parent entity or controlling organization of this company. Null if the company has no parent.
-     * @type {CompanyReference}
-     * @memberof CompanyDetails
-     */
-    referenceParentCompany?: CompanyReference;
-    /**
-     * A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.
-     * @type {Array<CompanyReference>}
-     * @memberof CompanyDetails
-     */
-    referenceSubsidiaryCompanies?: Array<CompanyReference>;
-}
-
-export interface CompaniesListResponseCompanyDetails {
-    /**
-     * Unique identifier for your SMB in Codat.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    id: string;
-    /**
-     * The name of the company
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    name: string;
-    /**
-     * A description of the property.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    description?: string;
-    /**
-     * The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    redirect: string;
-    /**
-     * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
-     * 
-     * ```
-     * 2020-10-08T22:40:50Z
-     * 2021-01-01T00:00:00
-     * ```
-     * 
-     * 
-     * 
-     * When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:
-     * 
-     * - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z`
-     * - Unqualified local time: `2021-11-15T01:00:00`
-     * - UTC time offsets: `2021-11-15T01:00:00-05:00`
-     * 
-     * > Time zones
-     * > 
-     * > Not all dates from Codat will contain information about time zones.  
-     * > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    lastSync?: string;
-    /**
-     * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
-     * 
-     * ```
-     * 2020-10-08T22:40:50Z
-     * 2021-01-01T00:00:00
-     * ```
-     * 
-     * 
-     * 
-     * When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:
-     * 
-     * - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z`
-     * - Unqualified local time: `2021-11-15T01:00:00`
-     * - UTC time offsets: `2021-11-15T01:00:00-05:00`
-     * 
-     * > Time zones
-     * > 
-     * > Not all dates from Codat will contain information about time zones.  
-     * > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    created?: string;
-    /**
-     * Name of user that created the company in Codat.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    createdByUserName?: string | null;
-    /**
-     * An array of products that are currently enabled for the company.
-     * @type {Array<string>}
-     * @memberof CompanyDetails
-     */
-    products?: Array<string>;
-    /**
-     * A collection of user-defined key-value pairs that store custom metadata against the company.
-     * @type {{ [key: string]: string; }}
-     * @memberof CompanyDetails
-     */
-    tags?: { [key: string]: string; };
-    /**
-     * The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.
-     * @type {Array<string>}
-     * @memberof CompanyDetails
-     */
-    ownerUserIds?: Array<string>;
-    /**
-     * The parent entity or controlling organization of this company. Null if the company has no parent.
-     * @type {CompanyReference}
-     * @memberof CompanyDetails
-     */
-    referenceParentCompany?: CompanyReference;
-    /**
-     * A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.
-     * @type {Array<CompanyReference>}
-     * @memberof CompanyDetails
-     */
-    referenceSubsidiaryCompanies?: Array<CompanyReference>;
-}
 
 export interface CompanyCompanyDetails {
     /**
@@ -446,6 +233,12 @@ export interface CompanyCompanyDetails {
      * @memberof CompanyDetails
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
@@ -558,6 +351,12 @@ export interface CompanyCreateResponseCompanyDetails {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
      * ```
@@ -668,6 +467,12 @@ export interface CompanyGetResponseCompanyDetails {
      * @memberof CompanyDetails
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
@@ -780,6 +585,12 @@ export interface CompanyReplaceResponseCompanyDetails {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
      * ```
@@ -890,6 +701,12 @@ export interface CompanyUpdateResponseCompanyDetails {
      * @memberof CompanyDetails
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
@@ -1002,6 +819,12 @@ export interface CompanyWebhookCompanyDetails {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
      * ```
@@ -1112,6 +935,12 @@ export interface CreateCompanyResponseCompanyDetails {
      * @memberof CompanyDetails
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
@@ -1224,116 +1053,11 @@ export interface GetCompanyResponseCompanyDetails {
      */
     redirect: string;
     /**
-     * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
-     * 
-     * ```
-     * 2020-10-08T22:40:50Z
-     * 2021-01-01T00:00:00
-     * ```
-     * 
-     * 
-     * 
-     * When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:
-     * 
-     * - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z`
-     * - Unqualified local time: `2021-11-15T01:00:00`
-     * - UTC time offsets: `2021-11-15T01:00:00-05:00`
-     * 
-     * > Time zones
-     * > 
-     * > Not all dates from Codat will contain information about time zones.  
-     * > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
      * @type {string}
      * @memberof CompanyDetails
      */
-    lastSync?: string;
-    /**
-     * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
-     * 
-     * ```
-     * 2020-10-08T22:40:50Z
-     * 2021-01-01T00:00:00
-     * ```
-     * 
-     * 
-     * 
-     * When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:
-     * 
-     * - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z`
-     * - Unqualified local time: `2021-11-15T01:00:00`
-     * - UTC time offsets: `2021-11-15T01:00:00-05:00`
-     * 
-     * > Time zones
-     * > 
-     * > Not all dates from Codat will contain information about time zones.  
-     * > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    created?: string;
-    /**
-     * Name of user that created the company in Codat.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    createdByUserName?: string | null;
-    /**
-     * An array of products that are currently enabled for the company.
-     * @type {Array<string>}
-     * @memberof CompanyDetails
-     */
-    products?: Array<string>;
-    /**
-     * A collection of user-defined key-value pairs that store custom metadata against the company.
-     * @type {{ [key: string]: string; }}
-     * @memberof CompanyDetails
-     */
-    tags?: { [key: string]: string; };
-    /**
-     * The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.
-     * @type {Array<string>}
-     * @memberof CompanyDetails
-     */
-    ownerUserIds?: Array<string>;
-    /**
-     * The parent entity or controlling organization of this company. Null if the company has no parent.
-     * @type {CompanyReference}
-     * @memberof CompanyDetails
-     */
-    referenceParentCompany?: CompanyReference;
-    /**
-     * A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.
-     * @type {Array<CompanyReference>}
-     * @memberof CompanyDetails
-     */
-    referenceSubsidiaryCompanies?: Array<CompanyReference>;
-}
-
-export interface ListCompaniesResponseCompanyDetails {
-    /**
-     * Unique identifier for your SMB in Codat.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    id: string;
-    /**
-     * The name of the company
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    name: string;
-    /**
-     * A description of the property.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    description?: string;
-    /**
-     * The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.
-     * @type {string}
-     * @memberof CompanyDetails
-     */
-    redirect: string;
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
@@ -1446,6 +1170,12 @@ export interface ReplaceCompanyResponseCompanyDetails {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
      * ```
@@ -1556,6 +1286,12 @@ export interface UpdateCompanyResponseCompanyDetails {
      * @memberof CompanyDetails
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {string}
+     * @memberof CompanyDetails
+     */
+    redirectExpiryUtc?: Date;
     /**
      * In Codat's data model, dates and times are represented using the <a class="external" href="https://en.wikipedia.org/wiki/ISO_8601" target="_blank">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:
      * 
