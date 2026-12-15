@@ -1,6 +1,5 @@
 /* tslint:disable */
 
-import type { Accounts } from './accounts';
 import type { BankingAccounts } from './bankingaccounts';
 import type { CommerceTransactions } from './commercetransactions';
 /* eslint-disable */

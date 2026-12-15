@@ -81,27 +81,6 @@ export function TransactionCategoryToJSONTyped(value?: TransactionCategory | nul
 }
 
 
-export interface CashFlowTransactionTransactionCategory {
-    /**
-     * Returns the aggregate confidence of the suggested category for the transaction. The value is between 0 and 100.
-     * @type {string}
-     * @memberof TransactionCategory
-     */
-    confidence?: Decimal | number;
-    /**
-     * An ordered array of category level confidences where each element is the confidence of the corresponding item in the `levels` array.
-     * @type {Array<string>}
-     * @memberof TransactionCategory
-     */
-    confidences?: Array<Decimal | number>;
-    /**
-     * The suggested category is an ordered array of category levels where each element (or level) is a subcategory of the previous element (or level).
-     * @type {Array<string>}
-     * @memberof TransactionCategory
-     */
-    levels?: Array<string>;
-}
-
 export interface CategorizedBankStatementTransactionsTransactionCategory {
     /**
      * Returns the aggregate confidence of the suggested category for the transaction. The value is between 0 and 100.

@@ -63,7 +63,6 @@ export * from './getbankingaccount';
 export * from './getbankingtransactioncategory';
 export * from './getbankingtransaction';
 export * from './getcategorizedbalancesheetstatement';
-export * from './getcategorizedbankstatement';
 export * from './getcategorizedprofitandlossstatement';
 export * from './getcommercecustomer';
 export * from './getcommercecustomerretentionmetrics';

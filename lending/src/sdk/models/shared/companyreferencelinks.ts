@@ -91,6 +91,15 @@ export interface CompanyGetResponseCompanyReferenceLinks {
     portal?: string;
 }
 
+export interface CompanyListItemCompanyReferenceLinks {
+    /**
+     * Link to the company page in the portal.
+     * @type {string}
+     * @memberof CompanyReferenceLinks
+     */
+    portal?: string;
+}
+
 export interface CompanyReplaceResponseCompanyReferenceLinks {
     /**
      * Link to the company page in the portal.

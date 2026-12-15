@@ -14,19 +14,19 @@
 
 import { mapValues } from '../../../runtime';
 /**
- * Data types that reference an account, for example bill and invoice line items, use an accountRef that includes the ID and name of the linked account.
+ * An account reference containing the account id and name.
  * @export
  * @interface AccountRef
  */
 export interface AccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -74,13 +74,13 @@ export function AccountRefToJSONTyped(value?: AccountRef | null, ignoreDiscrimin
 
 export interface AccountingBillAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -89,13 +89,13 @@ export interface AccountingBillAccountRef {
 
 export interface AccountingBillCreditNoteAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -104,13 +104,13 @@ export interface AccountingBillCreditNoteAccountRef {
 
 export interface AccountingBillPaymentAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -119,13 +119,13 @@ export interface AccountingBillPaymentAccountRef {
 
 export interface AccountingBillPaymentGetResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -134,13 +134,13 @@ export interface AccountingBillPaymentGetResponseAccountRef {
 
 export interface AccountingBillPaymentsAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -149,13 +149,13 @@ export interface AccountingBillPaymentsAccountRef {
 
 export interface AccountingCreatePaymentResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -164,13 +164,13 @@ export interface AccountingCreatePaymentResponseAccountRef {
 
 export interface AccountingCreditNoteAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -179,13 +179,13 @@ export interface AccountingCreditNoteAccountRef {
 
 export interface AccountingDirectCostAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -194,13 +194,13 @@ export interface AccountingDirectCostAccountRef {
 
 export interface AccountingDirectIncomeAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -209,13 +209,13 @@ export interface AccountingDirectIncomeAccountRef {
 
 export interface AccountingInvoiceAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -224,13 +224,13 @@ export interface AccountingInvoiceAccountRef {
 
 export interface AccountingJournalEntryAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -239,13 +239,13 @@ export interface AccountingJournalEntryAccountRef {
 
 export interface AccountingPaymentAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -254,13 +254,13 @@ export interface AccountingPaymentAccountRef {
 
 export interface AccountingPaymentAllocationAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -269,13 +269,13 @@ export interface AccountingPaymentAllocationAccountRef {
 
 export interface AccountingPaymentGetResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -284,28 +284,13 @@ export interface AccountingPaymentGetResponseAccountRef {
 
 export interface AccountingPaymentsAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
-     * @type {string}
-     * @memberof AccountRef
-     */
-    name?: string;
-}
-
-export interface CashFlowTransactionAccountRef {
-    /**
-     * 'id' from the Accounts data type.
-     * @type {string}
-     * @memberof AccountRef
-     */
-    id?: string;
-    /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -314,13 +299,13 @@ export interface CashFlowTransactionAccountRef {
 
 export interface CategorizedBankStatementTransactionsAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -329,13 +314,13 @@ export interface CategorizedBankStatementTransactionsAccountRef {
 
 export interface CreatePaymentResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -344,13 +329,13 @@ export interface CreatePaymentResponseAccountRef {
 
 export interface GetAccountingBillPaymentResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -359,13 +344,13 @@ export interface GetAccountingBillPaymentResponseAccountRef {
 
 export interface GetAccountingPaymentResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */
@@ -374,13 +359,13 @@ export interface GetAccountingPaymentResponseAccountRef {
 
 export interface PaymentCreateResponseAccountRef {
     /**
-     * 'id' from the Accounts data type.
+     * The id of the account.
      * @type {string}
      * @memberof AccountRef
      */
     id?: string;
     /**
-     * 'name' from the Accounts data type.
+     * The name of the account.
      * @type {string}
      * @memberof AccountRef
      */

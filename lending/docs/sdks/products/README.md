@@ -181,61 +181,6 @@ async function run() {
 
 run();
 ```
-### Example Usage: Lightspeed K Trial
-
-<!-- UsageSnippet language="typescript" operationID="list-commerce-products" method="get" path="/companies/{companyId}/connections/{connectionId}/data/commerce-products" example="Lightspeed K Trial" -->
-```typescript
-import { CodatLending } from "@codat/lending";
-
-const codatLending = new CodatLending({
-  authHeader: "Basic BASE_64_ENCODED(API_KEY)",
-});
-
-async function run() {
-  const result = await codatLending.sales.products.list({
-    companyId: "8a210b68-6988-11ed-a1eb-0242ac120002",
-    connectionId: "2e9d2c44-f675-40ba-8049-353bfcb5e171",
-    query: "id=e3334455-1aed-4e71-ab43-6bccf12092ee",
-    orderBy: "-modifiedDate",
-  });
-
-  console.log(result);
-}
-
-run();
-```
-
-### Standalone function
-
-The standalone function version of this method:
-
-```typescript
-import { CodatLendingCore } from "@codat/lending/core.js";
-import { salesProductsList } from "@codat/lending/funcs/salesProductsList.js";
-
-// Use `CodatLendingCore` for best tree-shaking performance.
-// You can create one instance of it to use across an application.
-const codatLending = new CodatLendingCore({
-  authHeader: "Basic BASE_64_ENCODED(API_KEY)",
-});
-
-async function run() {
-  const res = await salesProductsList(codatLending, {
-    companyId: "8a210b68-6988-11ed-a1eb-0242ac120002",
-    connectionId: "2e9d2c44-f675-40ba-8049-353bfcb5e171",
-    query: "id=e3334455-1aed-4e71-ab43-6bccf12092ee",
-    orderBy: "-modifiedDate",
-  });
-  if (res.ok) {
-    const { value: result } = res;
-    console.log(result);
-  } else {
-    console.log("salesProductsList failed:", res.error);
-  }
-}
-
-run();
-```
 ### Example Usage: PrestaShop
 
 <!-- UsageSnippet language="typescript" operationID="list-commerce-products" method="get" path="/companies/{companyId}/connections/{connectionId}/data/commerce-products" example="PrestaShop" -->
@@ -706,59 +651,6 @@ run();
 ### Example Usage: Clover
 
 <!-- UsageSnippet language="typescript" operationID="get-commerce-product" method="get" path="/companies/{companyId}/connections/{connectionId}/data/commerce-products/{productId}" example="Clover" -->
-```typescript
-import { CodatLending } from "@codat/lending";
-
-const codatLending = new CodatLending({
-  authHeader: "Basic BASE_64_ENCODED(API_KEY)",
-});
-
-async function run() {
-  const result = await codatLending.sales.products.get({
-    companyId: "8a210b68-6988-11ed-a1eb-0242ac120002",
-    connectionId: "2e9d2c44-f675-40ba-8049-353bfcb5e171",
-    productId: "13d946f0-c5d5-42bc-b092-97ece17923ab",
-  });
-
-  console.log(result);
-}
-
-run();
-```
-
-### Standalone function
-
-The standalone function version of this method:
-
-```typescript
-import { CodatLendingCore } from "@codat/lending/core.js";
-import { salesProductsGet } from "@codat/lending/funcs/salesProductsGet.js";
-
-// Use `CodatLendingCore` for best tree-shaking performance.
-// You can create one instance of it to use across an application.
-const codatLending = new CodatLendingCore({
-  authHeader: "Basic BASE_64_ENCODED(API_KEY)",
-});
-
-async function run() {
-  const res = await salesProductsGet(codatLending, {
-    companyId: "8a210b68-6988-11ed-a1eb-0242ac120002",
-    connectionId: "2e9d2c44-f675-40ba-8049-353bfcb5e171",
-    productId: "13d946f0-c5d5-42bc-b092-97ece17923ab",
-  });
-  if (res.ok) {
-    const { value: result } = res;
-    console.log(result);
-  } else {
-    console.log("salesProductsGet failed:", res.error);
-  }
-}
-
-run();
-```
-### Example Usage: Lightspeed K Trial
-
-<!-- UsageSnippet language="typescript" operationID="get-commerce-product" method="get" path="/companies/{companyId}/connections/{connectionId}/data/commerce-products/{productId}" example="Lightspeed K Trial" -->
 ```typescript
 import { CodatLending } from "@codat/lending";
 

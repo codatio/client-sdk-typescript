@@ -64,15 +64,6 @@ export function ReportSourceReferenceToJSONTyped(value?: ReportSourceReference |
 }
 
 
-export interface CashFlowTransactionReportSourceReference {
-    /**
-     * The data source type.
-     * @type {string}
-     * @memberof ReportSourceReference
-     */
-    sourceType?: string;
-}
-
 export interface CategorizedBankStatementAccountsReportSourceReference {
     /**
      * The data source type.

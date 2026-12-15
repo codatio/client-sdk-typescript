@@ -20,8 +20,7 @@
 export const ExcelReportTypes = {
     Audit: 'audit',
     EnhancedFinancials: 'enhancedFinancials',
-    EnhancedInvoices: 'enhancedInvoices',
-    EnhancedCashFlow: 'enhancedCashFlow'
+    EnhancedInvoices: 'enhancedInvoices'
 } as const;
 export type ExcelReportTypes = typeof ExcelReportTypes[keyof typeof ExcelReportTypes];
 
