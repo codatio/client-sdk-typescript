@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Company } from './company';
-import {
-    CompanyFromJSON,
-    CompanyFromJSONTyped,
-    CompanyToJSON,
-    CompanyToJSONTyped,
-} from './company';
 import type { Links } from './links';
 import {
     LinksFromJSON,
@@ -27,6 +20,13 @@ import {
     LinksToJSON,
     LinksToJSONTyped,
 } from './links';
+import type { CompanyListItem } from '../CompanyListItem';
+import {
+    CompanyListItemFromJSON,
+    CompanyListItemFromJSONTyped,
+    CompanyListItemToJSON,
+    CompanyListItemToJSONTyped,
+} from '../CompanyListItem';
 
 /**
  * 
@@ -60,10 +60,10 @@ export interface Companies {
     links: Links;
     /**
      * 
-     * @type {Array<Company>}
+     * @type {Array<CompanyListItem>}
      * @memberof Companies
      */
-    results?: Array<Company>;
+    results?: Array<CompanyListItem>;
 }
 
 /**
@@ -91,7 +91,7 @@ export function CompaniesFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'pageSize': json['pageSize'],
         'totalResults': json['totalResults'],
         'links': LinksFromJSON(json['_links']),
-        ...(json['results'] !== undefined ? { 'results': json['results'] == null ? undefined : ((json['results'] as Array<any>).map(CompanyFromJSON)) } : {}),
+        ...(json['results'] !== undefined ? { 'results': json['results'] == null ? undefined : ((json['results'] as Array<any>).map(CompanyListItemFromJSON)) } : {}),
     };
 }
 
@@ -110,7 +110,7 @@ export function CompaniesToJSONTyped(value?: Companies | null, ignoreDiscriminat
         'pageSize': value['pageSize'],
         'totalResults': value['totalResults'],
         '_links': LinksToJSON(value['links']),
-        'results': value['results'] == null ? undefined : ((value['results'] as Array<any>).map(CompanyToJSON)),
+        'results': value['results'] == null ? undefined : ((value['results'] as Array<any>).map(CompanyListItemToJSON)),
     };
 }
 
@@ -142,10 +142,10 @@ export interface CompaniesListResponseCompanies {
     links: Links;
     /**
      * 
-     * @type {Array<Company>}
+     * @type {Array<CompanyListItem>}
      * @memberof Companies
      */
-    results?: Array<Company>;
+    results?: Array<CompanyListItem>;
 }
 
 export interface ListCompaniesResponseCompanies {
@@ -175,8 +175,8 @@ export interface ListCompaniesResponseCompanies {
     links: Links;
     /**
      * 
-     * @type {Array<Company>}
+     * @type {Array<CompanyListItem>}
      * @memberof Companies
      */
-    results?: Array<Company>;
+    results?: Array<CompanyListItem>;
 }

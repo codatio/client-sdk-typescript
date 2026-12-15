@@ -63,6 +63,12 @@ export interface Company {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
      * @memberof Company
@@ -142,6 +148,7 @@ export function CompanyFromJSONTyped(json: any, ignoreDiscriminator: boolean): C
         'name': json['name'],
         ...(json['description'] !== undefined ? { 'description': json['description'] == null ? undefined : json['description'] } : {}),
         'redirect': json['redirect'],
+        ...(json['redirectExpiryUtc'] !== undefined ? { 'redirectExpiryUtc': json['redirectExpiryUtc'] == null ? undefined : (new Date(json['redirectExpiryUtc'])) } : {}),
         ...(json['lastSync'] !== undefined ? { 'lastSync': json['lastSync'] } : {}),
         ...(json['created'] !== undefined ? { 'created': json['created'] == null ? undefined : json['created'] } : {}),
         ...(json['createdByUserName'] !== undefined ? { 'createdByUserName': json['createdByUserName'] } : {}),
@@ -169,6 +176,7 @@ export function CompanyToJSONTyped(value?: Company | null, ignoreDiscriminator: 
         'name': value['name'],
         'description': value['description'],
         'redirect': value['redirect'],
+        'redirectExpiryUtc': value['redirectExpiryUtc'] == null ? undefined : ((value['redirectExpiryUtc']).toISOString()),
         'lastSync': value['lastSync'],
         'created': value['created'],
         'createdByUserName': value['createdByUserName'],
@@ -181,168 +189,6 @@ export function CompanyToJSONTyped(value?: Company | null, ignoreDiscriminator: 
     };
 }
 
-
-export interface CompaniesCompany {
-    /**
-     * Unique identifier for your SMB in Codat.
-     * @type {string}
-     * @memberof Company
-     */
-    id: string;
-    /**
-     * The name of the company
-     * @type {string}
-     * @memberof Company
-     */
-    name: string;
-    /**
-     * A description of the property.
-     * @type {string}
-     * @memberof Company
-     */
-    description?: string;
-    /**
-     * The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.
-     * @type {string}
-     * @memberof Company
-     */
-    redirect: string;
-    /**
-     * Date of the transfer transaction as recorded in the accounting software.
-     * @type {string}
-     * @memberof Company
-     */
-    lastSync?: string | null;
-    /**
-     * Date of the transfer transaction as recorded in the accounting software.
-     * @type {string}
-     * @memberof Company
-     */
-    created?: string;
-    /**
-     * Name of user that created the company in Codat.
-     * @type {string}
-     * @memberof Company
-     */
-    createdByUserName?: string | null;
-    /**
-     * An array of products that are currently enabled for the company.
-     * @type {Array<string>}
-     * @memberof Company
-     */
-    products?: Array<string>;
-    /**
-     * A collection of user-defined key-value pairs that store custom metadata against the company.
-     * @type {{ [key: string]: string; }}
-     * @memberof Company
-     */
-    tags?: { [key: string]: string; };
-    /**
-     * The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.
-     * @type {Array<string>}
-     * @memberof Company
-     */
-    ownerUserIds?: Array<string>;
-    /**
-     * The parent entity or controlling organization of this company. Null if the company has no parent.
-     * @type {CompanyReference}
-     * @memberof Company
-     */
-    referenceParentCompany?: CompanyReference;
-    /**
-     * A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.
-     * @type {Array<CompanyReference>}
-     * @memberof Company
-     */
-    referenceSubsidiaryCompanies?: Array<CompanyReference>;
-    /**
-     * 
-     * @type {Array<Connection>}
-     * @memberof Company
-     */
-    dataConnections?: Array<Connection>;
-}
-
-export interface CompaniesListResponseCompany {
-    /**
-     * Unique identifier for your SMB in Codat.
-     * @type {string}
-     * @memberof Company
-     */
-    id: string;
-    /**
-     * The name of the company
-     * @type {string}
-     * @memberof Company
-     */
-    name: string;
-    /**
-     * A description of the property.
-     * @type {string}
-     * @memberof Company
-     */
-    description?: string;
-    /**
-     * The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.
-     * @type {string}
-     * @memberof Company
-     */
-    redirect: string;
-    /**
-     * Date of the transfer transaction as recorded in the accounting software.
-     * @type {string}
-     * @memberof Company
-     */
-    lastSync?: string | null;
-    /**
-     * Date of the transfer transaction as recorded in the accounting software.
-     * @type {string}
-     * @memberof Company
-     */
-    created?: string;
-    /**
-     * Name of user that created the company in Codat.
-     * @type {string}
-     * @memberof Company
-     */
-    createdByUserName?: string | null;
-    /**
-     * An array of products that are currently enabled for the company.
-     * @type {Array<string>}
-     * @memberof Company
-     */
-    products?: Array<string>;
-    /**
-     * A collection of user-defined key-value pairs that store custom metadata against the company.
-     * @type {{ [key: string]: string; }}
-     * @memberof Company
-     */
-    tags?: { [key: string]: string; };
-    /**
-     * The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.
-     * @type {Array<string>}
-     * @memberof Company
-     */
-    ownerUserIds?: Array<string>;
-    /**
-     * The parent entity or controlling organization of this company. Null if the company has no parent.
-     * @type {CompanyReference}
-     * @memberof Company
-     */
-    referenceParentCompany?: CompanyReference;
-    /**
-     * A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.
-     * @type {Array<CompanyReference>}
-     * @memberof Company
-     */
-    referenceSubsidiaryCompanies?: Array<CompanyReference>;
-    /**
-     * 
-     * @type {Array<Connection>}
-     * @memberof Company
-     */
-    dataConnections?: Array<Connection>;
-}
 
 export interface CompanyCreateResponseCompany {
     /**
@@ -369,6 +215,12 @@ export interface CompanyCreateResponseCompany {
      * @memberof Company
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
     /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
@@ -451,6 +303,12 @@ export interface CompanyGetResponseCompany {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
      * @memberof Company
@@ -531,6 +389,12 @@ export interface CompanyReplaceResponseCompany {
      * @memberof Company
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
     /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
@@ -613,6 +477,12 @@ export interface CompanyUpdateResponseCompany {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
      * @memberof Company
@@ -693,6 +563,12 @@ export interface CreateCompanyResponseCompany {
      * @memberof Company
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
     /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
@@ -775,86 +651,11 @@ export interface GetCompanyResponseCompany {
      */
     redirect: string;
     /**
-     * Date of the transfer transaction as recorded in the accounting software.
-     * @type {string}
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
      * @memberof Company
      */
-    lastSync?: string | null;
-    /**
-     * Date of the transfer transaction as recorded in the accounting software.
-     * @type {string}
-     * @memberof Company
-     */
-    created?: string;
-    /**
-     * Name of user that created the company in Codat.
-     * @type {string}
-     * @memberof Company
-     */
-    createdByUserName?: string | null;
-    /**
-     * An array of products that are currently enabled for the company.
-     * @type {Array<string>}
-     * @memberof Company
-     */
-    products?: Array<string>;
-    /**
-     * A collection of user-defined key-value pairs that store custom metadata against the company.
-     * @type {{ [key: string]: string; }}
-     * @memberof Company
-     */
-    tags?: { [key: string]: string; };
-    /**
-     * The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.
-     * @type {Array<string>}
-     * @memberof Company
-     */
-    ownerUserIds?: Array<string>;
-    /**
-     * The parent entity or controlling organization of this company. Null if the company has no parent.
-     * @type {CompanyReference}
-     * @memberof Company
-     */
-    referenceParentCompany?: CompanyReference;
-    /**
-     * A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.
-     * @type {Array<CompanyReference>}
-     * @memberof Company
-     */
-    referenceSubsidiaryCompanies?: Array<CompanyReference>;
-    /**
-     * 
-     * @type {Array<Connection>}
-     * @memberof Company
-     */
-    dataConnections?: Array<Connection>;
-}
-
-export interface ListCompaniesResponseCompany {
-    /**
-     * Unique identifier for your SMB in Codat.
-     * @type {string}
-     * @memberof Company
-     */
-    id: string;
-    /**
-     * The name of the company
-     * @type {string}
-     * @memberof Company
-     */
-    name: string;
-    /**
-     * A description of the property.
-     * @type {string}
-     * @memberof Company
-     */
-    description?: string;
-    /**
-     * The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.
-     * @type {string}
-     * @memberof Company
-     */
-    redirect: string;
+    redirectExpiryUtc?: Date;
     /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
@@ -937,6 +738,12 @@ export interface ReplaceCompanyResponseCompany {
      */
     redirect: string;
     /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
+    /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}
      * @memberof Company
@@ -1017,6 +824,12 @@ export interface UpdateCompanyResponseCompany {
      * @memberof Company
      */
     redirect: string;
+    /**
+     * The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.
+     * @type {Date}
+     * @memberof Company
+     */
+    redirectExpiryUtc?: Date;
     /**
      * Date of the transfer transaction as recorded in the accounting software.
      * @type {string}

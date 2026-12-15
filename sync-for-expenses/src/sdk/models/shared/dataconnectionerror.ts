@@ -116,6 +116,45 @@ export function DataConnectionErrorToJSONTyped(value?: DataConnectionError | nul
 }
 
 
+export interface CompanyListItemConnectionDataConnectionError {
+    /**
+     * The HTTP status code returned by the source platform when the error occurred.
+     * @type {string}
+     * @memberof DataConnectionError
+     */
+    statusCode?: string;
+    /**
+     * A non-numeric status code/text returned by the source platform when the error occurred.
+     * @type {string}
+     * @memberof DataConnectionError
+     */
+    statusText?: string;
+    /**
+     * A message about a error returned by Codat.
+     * @type {string}
+     * @memberof DataConnectionError
+     */
+    errorMessage?: string;
+    /**
+     * Date of the transfer transaction as recorded in the accounting software.
+     * @type {string}
+     * @memberof DataConnectionError
+     */
+    erroredOnUtc?: string;
+    /**
+     * The current status of a transient error. Null statuses indicate that the error is not transient.
+     * @type {string}
+     * @memberof DataConnectionError
+     */
+    status?: ErrorStatus | null;
+    /**
+     * The datetime in Utc that the error was resolved.
+     * @type {string}
+     * @memberof DataConnectionError
+     */
+    resolvedOnUtc?: string | null;
+}
+
 export interface ConnectionCreateResponseDataConnectionError {
     /**
      * The HTTP status code returned by the source platform when the error occurred.
